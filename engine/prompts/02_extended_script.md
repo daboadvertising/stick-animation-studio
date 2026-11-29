@@ -1,16 +1,15 @@
-# Prompt 2 — Extended voiceover script (~1,750 words, paragraphs)
+# Prompt 2 — Extended voiceover script (10–15 minutes, paragraphs)
 
 ---
-Expand the chosen script into an extended script of **1,750 words in plain paragraph format**: no timestamps,
-no headings and no stage directions, because I will read it aloud as the voiceover.
+Expand the approved outline into an extended script of **1,700–2,500 words in plain paragraph format** (10–15 minutes):
+no timestamps, no headings and no stage directions, because I will read it aloud as the voiceover.
 
-- Keep the hook in the first two sentences, and tease the best part early ("…and #3 is the one most people miss").
-- If it's a countdown, start each item with "Sign number five: …", "Step number four: …" and so on.
-  The animation tool uses those exact words to cut to a title card.
-- Weave in **three natural subscribe call-outs**: one early (who the channel is for), one in the middle
-  ("if you're enjoying this…"), and one in the outro ("subscribe to StickSense"). Tie each one to the topic.
-- End with a comment question ("Which one was hardest for you? Tell me in the comments.").
-- Tone: {calm mentor | intense documentary | curious storyteller}, and **very accurate**.
+- Open on the moment shown in the thumbnail, and state the promise within the first 20 seconds.
+- Never number items aloud and never count down. For a theme collection, open each story with its own hook line
+  and link stories with a one-line bridge that teases the next one.
+- One subscribe line at most, after the payoff ("subscribe to StickSense"). No mid-video subscribe asks.
+- End with a comment question tied to the story.
+- Tone: curious storyteller, and **very accurate**. Never use the phrase "Hold that thought".
 - After the script, list fact notes: the sources for every study, number or quote you used.
 ---
 Tip: record the voiceover reading the script **exactly** as written. Any wording you change

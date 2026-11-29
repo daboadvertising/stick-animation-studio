@@ -1,5 +1,5 @@
 ---
-description: Show the ScriptForge niche menu and generate video ideas and a short script.
+description: Old name for Script Gen. ScriptForge is retired, so this starts StickSense Script Gen.
 argument-hint: "[details]"
 ---
-Use the `scriptforge` skill. The user said: $ARGUMENTS
+ScriptForge is retired. Use the `script-gen` skill instead, and don't show the old niche menu. The user said: $ARGUMENTS

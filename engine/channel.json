@@ -7,5 +7,5 @@
   "theme": "noir",
   "language": "English (UK spelling)",
   "voice": "Natural storyteller: contractions, 'you' and 'I', honest reactions, light humour, varied rhythm.",
-  "rules": ["Facts must be accurate; real accounts only; flag theories and approximate dates", "No chapter cards", "Thumbnails: StoryScene formula"]
+  "rules": ["Facts must be accurate; real accounts only; flag theories and approximate dates", "No chapter cards", "Long-form only: 10+ minutes; no Shorts unless asked", "Thumbnails: engine/playbook.md rules (one character caught mid-act, light warm background, 2-4 words with one red word)"]
 }

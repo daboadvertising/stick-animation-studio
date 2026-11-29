@@ -1,7 +1,7 @@
 {
   "name": "stick-animation-studio",
-  "version": "0.2.0",
-  "description": "Turn a voiceover into a finished stick-figure YouTube video: topic ideas, retention-first scripts with open loops, voiceover alignment, hand-designed animation (16:9 or 9:16), StoryScene thumbnails, titles/description and hook Shorts.",
+  "version": "0.3.0",
+  "description": "Turn a voiceover into a finished stick-figure YouTube video: StickSense Script Gen (proven ideas, title and thumbnail packaging first, 10–15 minute retention-first scripts with open loops, fact checks), voiceover alignment, hand-designed animation, thumbnails, titles and descriptions. Shorts on request.",
   "author": {
     "name": "StickSense"
   },
