@@ -1,8 +1,10 @@
 ---
 name: shorts-hook
-description: Write a standalone 45–55 s YouTube Shorts hook script that sells the full video (never a clip of it), plus title and caption; and after the user records it, build the 9:16 animation. Use for "Shorts version", "short script", "hook short", or when a Short voiceover MP3 is uploaded.
+description: Only when the user explicitly asks for a Short (StickSense is long-form only by default). Write a standalone 45–55 s YouTube Shorts hook script that sells the full video (never a clip of it), plus title and caption; and after the user records it, build the 9:16 animation. Use for "Shorts version", "short script", "hook short", or when a Short voiceover MP3 is uploaded.
 ---
 # Shorts hook
+
+> StickSense is long-form only by default (see `<this skill's base>/../../engine/playbook.md`). Use this skill only when the user explicitly asks for a Short.
 
 **Script (110–140 words):**
 1. Start with a pattern-break hook (0–3 s).

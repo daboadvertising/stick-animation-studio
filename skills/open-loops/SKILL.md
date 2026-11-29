@@ -1,7 +1,7 @@
 ---
 name: open-loops
 description: |
-  Plan, write and audit OPEN LOOPS (planted, delayed, paid-off questions) in YouTube scripts and Shorts to raise viewer retention, including the evidence base, loop types, placement maps for long-form (≈1,750 words / 10–12 min) and Shorts (45–60 s), and a loop map plus a checklist to deliver with every script. Use whenever writing or revising a StickSense extended script or Shorts hook script, or when the user mentions open loops, retention, hooks, curiosity gaps, cliffhangers or "keep people watching".
+  Plan, write and audit OPEN LOOPS (planted, delayed, paid-off questions) in YouTube scripts and Shorts to raise viewer retention, including the evidence base, loop types, placement maps for long-form (≈1,700–2,500 words / 10–15 min) and Shorts (45–60 s, only when the user asks for one), and a loop map plus a checklist to deliver with every script. Use whenever writing or revising a StickSense extended script or Shorts hook script, or when the user mentions open loops, retention, hooks, curiosity gaps, cliffhangers or "keep people watching".
 ---
 # Open Loops: retention-first scriptwriting
 
@@ -23,22 +23,22 @@ An **open loop** is a specific question the script plants in the viewer's mind a
 | **Promise loop** (master loop) | Opened ≤30 s, closed in the last 10–15% | Holds the whole video | "Two of those Spartans walked away alive. By the end you'll know what happened to them." |
 | **Cold-open loop** | Start at the climax, then rewind | Instant stakes | Ugarit's king dictating while his city burns → "Rewind 150 years." |
 | **Mystery loop** | 2–6 min | A story-level unknown | "A discovery in 2020 changed the question entirely." |
-| **Countdown loop** | Whole video (lists) | Viewers stay for #1 | "Number five… number one" + "one question that breaks them all" |
+| **Collection loop** | Whole video (theme collections) | Viewers stay for the strongest story | Tease the best story early ("the last one is the strangest of all"); never number items aloud or count down |
 | **Mini-loop** | 5–90 s | Gets past dips in the middle | "And then a man walked into the Persian camp." (answered next line) |
-| **Bridge loop** | Around subscribe asks and section changes | Stops exits at hand-offs | "Subscribe, then stay, because Egypt is about to fight for its life." |
+| **Bridge loop** | At section and story changes | Stops exits at hand-offs | "Stay with this one, because Egypt is about to fight for its life." |
 | **Visual loop** | 5–30 s | Something on screen is unexplained until the narration catches up | A blurred, locked card; a red dotted path drawn before it's explained |
 | **Twist loop** | Short | Flips what was just resolved | "But here's the twist. Winning didn't save Egypt." |
 
-## Placement map: long-form (≈1,750 words, 10–12 min)
-- **0:00–0:30:** cold open plus the **promise loop** (specific and concrete), plus one quick mini-loop.
-- **~20–25%:** first subscribe ask, wrapped in a **bridge loop** ("…because the next part is where this turns").
+## Placement map: long-form (≈1,700–2,500 words, 10–15 min)
+- **0:00–0:20:** cold open on the thumbnail's moment plus the **promise loop** (specific and concrete), plus one quick mini-loop.
+- **~20–25%:** a **bridge loop** into the first big turn ("…because the next part is where this turns").
 - **25–60%:** layer **mystery loops** and **mini-loops**. Rule: **always open a new loop before closing the current one** (overlapping, like roof tiles), so there's never a moment with nothing pending.
 - **~30–40% (the usual mid-video dip):** a **twist** or a new mystery loop at the exact spot attention sags.
-- **~60–65%:** second subscribe ask plus a bridge loop into the climax.
+- **~60–65%:** a bridge loop into the climax. (No mid-video subscribe asks: one subscribe line at most, after the payoff.)
 - **Last 15%:** close the mystery loops; close the **promise loop last** (it's the payoff people waited for).
 - **Final 10 s:** a question for the comments (a soft open loop for discussion) plus subscribe. Never introduce an unanswered *story* loop at the end of a long video.
 
-## Placement map: Shorts (45–60 s, hook-for-the-main-video)
+## Placement map: Shorts (45–60 s, hook-for-the-main-video; only when the user asks for a Short)
 - **0–3 s:** a pattern-break loop ("Everything you know about the 300 is wrong.").
 - **3–40 s:** setup plus 2–3 mini-loops that open and close quickly (they give momentum and small payoffs).
 - **40–55 s:** **open the main video's biggest loop and do NOT close it** ("What did he choose? …it's on the channel now"). The Short is the OPEN; the long video is the CLOSE.
@@ -71,10 +71,10 @@ Times: estimate at the user's pace (≈2.8 spoken words per second → 1,750 wor
 - [ ] A cold open or a strong hook in the first 5 s
 - [ ] A new loop opens before the previous one closes (no "dead air" over 60–90 s)
 - [ ] A twist or mystery placed at the ~30–40% dip
-- [ ] Bridge loops around both subscribe asks
+- [ ] Bridge loops at the section and story changes; one subscribe line at most, after the payoff
 - [ ] Every loop closed; the promise loop closed last; the payoff matches the promise
 - [ ] No fake teases; facts verified (StickSense accuracy rule)
-- [ ] Shorts: opens the main video's biggest loop and leaves it open
+- [ ] Shorts (only if one was requested): opens the main video's biggest loop and leaves it open
 
 ## Sources
 - Loewenstein, G. (1994). "The Psychology of Curiosity: A Review and Reinterpretation." *Psychological Bulletin*, 116(1); Golman & Loewenstein, "Information Gaps" (CMU).

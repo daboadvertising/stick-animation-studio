@@ -1,5 +1,7 @@
 # Prompt 1 — ScriptForge: topic → 10 ideas → short script
 
+> **Retired on 29 Nov 2026.** Replaced by the `script-gen` skill and `engine/playbook.md`. This file is kept for reference only: don't use it.
+
 Paste this once at the start of a session (or keep it as a Claude Project instruction).
 
 ---

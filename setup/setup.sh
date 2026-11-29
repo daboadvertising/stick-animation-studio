@@ -15,4 +15,4 @@ if command -v node >/dev/null; then
   else echo "… downloading headless Chromium (one time)"; (cd "$RUNTIME" && npx --yes playwright install chromium) && ok "headless Chromium" || miss "cd \"$RUNTIME\" && npx playwright install chromium"; fi
 fi
 [ "$MISSING" = 0 ] && python3 "$ENGINE/ss.py" install && ok "workspace: ${STICK_WORKSPACE:-$HOME/stick-studio}"
-[ "$MISSING" = 0 ] && { echo; ok "All set. Try /stick-animation-studio:scriptforge"; } || { echo; echo "Fix the ✖ items above, then re-run this script."; exit 1; }
+[ "$MISSING" = 0 ] && { echo; ok "All set. Try /stick-animation-studio:script-gen"; } || { echo; echo "Fix the ✖ items above, then re-run this script."; exit 1; }

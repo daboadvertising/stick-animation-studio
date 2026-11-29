@@ -1,5 +1,7 @@
 # Prompt 6 — the Short: a standalone HOOK for the main story (not a clip)
 
+> StickSense is long-form only by default. Use this prompt only when the creator explicitly asks for a Short.
+
 **Never cut sentences out of the long voiceover.** Viewers complained that clipped Shorts feel chopped and unfinished.
 A Short is a separate, purpose-written trailer that makes people want to watch the full video.
 

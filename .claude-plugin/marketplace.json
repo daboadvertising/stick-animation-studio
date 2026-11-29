@@ -7,8 +7,8 @@
     {
       "name": "stick-animation-studio",
       "source": "./",
-      "description": "Voiceover \u2192 finished stick-figure YouTube video, thumbnails and Shorts."
+      "description": "Voiceover \u2192 finished long-form stick-figure YouTube video, with StickSense Script Gen, thumbnails, titles and descriptions."
     }
   ],
-  "description": "Free (MIT) Claude Code plugin: voiceover to finished stick-figure YouTube video, thumbnails and Shorts."
+  "description": "Free (MIT) Claude Code plugin: voiceover to finished long-form stick-figure YouTube video, with StickSense Script Gen."
 }
