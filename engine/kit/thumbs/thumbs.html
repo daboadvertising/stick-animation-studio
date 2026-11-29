@@ -306,7 +306,28 @@ function L_brw_mona(g,o){g.fillStyle=BK;g.fillRect(0,0,1280,720);
  brwT(g,o.line1,40,130,fit(g,o.line1,140,520),WH);brwT(g,o.line2,40,265,fit(g,o.line2,150,440),RD);
  if(o.small){g.font='900 32px N';const w=g.measureText(o.small).width+40;rr(g,40,300,w,58,10);g.fillStyle=WH;g.fill();g.fillStyle=BK;g.textBaseline='middle';g.fillText(o.small,60,331);}
 }
+function L_brw_roanoke(g,o){g.fillStyle=BK;g.fillRect(0,0,1280,720);
+ // palisade of sharpened trunks behind
+ for(let x=-20;x<1300;x+=58){const h=300+Math.sin(x*0.7)*14;g.fillStyle='#3a3a3a';g.beginPath();g.moveTo(x-26,600);g.lineTo(x-26,600-h);g.lineTo(x,560-h);g.lineTo(x+26,600-h);g.lineTo(x+26,600);g.closePath();g.fill();g.strokeStyle='#ffffff88';g.lineWidth=4;g.stroke();}
+ seg(g,[[0,600],[1280,600]],7,WH);
+ // the tall gate post with the carving
+ const px=800;g.fillStyle='#6a6a6a';g.beginPath();g.moveTo(px-62,640);g.lineTo(px-62,120);g.lineTo(px,60);g.lineTo(px+62,120);g.lineTo(px+62,640);g.closePath();g.fill();g.strokeStyle=WH;g.lineWidth=8;g.stroke();
+ for(let i=0;i<5;i++)seg(g,[[px-40+i*20,150],[px-44+i*20,620]],3,'#ffffff55');
+ g.save();g.translate(px,370);g.rotate(-Math.PI/2);g.font='900 62px N';g.textAlign='center';g.textBaseline='middle';g.fillStyle=RD;g.fillText('CROATOAN',0,4);g.restore();
+ // red circle on the carving
+ g.strokeStyle=RD;g.lineWidth=11;g.beginPath();g.ellipse(px,370,110,250,0,0,7);g.stroke();
+ // John White looking up at it (beard, hat)
+ const gx=575,gy=600;seg(g,[[gx-14,gy],[gx-10,gy-110]],26,WH);seg(g,[[gx+14,gy],[gx+10,gy-110]],26,WH);g.fillStyle=WH;g.beginPath();g.moveTo(gx-34,gy-110);g.lineTo(gx+34,gy-110);g.lineTo(gx+28,gy-250);g.lineTo(gx-28,gy-250);g.closePath();g.fill();
+ seg(g,[[gx-28,gy-240],[gx-60,gy-170],[gx-50,gy-120]],20,WH);seg(g,[[gx+28,gy-240],[gx+60,gy-290],[gx+110,gy-330]],20,WH);
+ g.fillStyle='#bbbbbb';g.beginPath();g.ellipse(gx,gy-252,40,12,0,0,7);g.fill();g.fillStyle=WH;g.beginPath();g.arc(gx,gy-300,44,0,7);g.fill();
+ g.fillStyle=BK;g.beginPath();g.arc(gx+6,gy-312,6,0,7);g.fill();g.beginPath();g.arc(gx+28,gy-312,6,0,7);g.fill();g.beginPath();g.ellipse(gx+18,gy-284,8,10,0,0,7);g.fill();
+ g.fillStyle=WH;g.beginPath();g.ellipse(gx,gy-342,64,12,0,0,7);g.fill();g.beginPath();g.ellipse(gx,gy-352,36,28,0,Math.PI,0);g.fill();
+ // red arrow pointing at the carving
+ g.save();g.translate(1210,560);g.rotate(-2.6);g.fillStyle=RD;g.beginPath();g.moveTo(0,-24);g.lineTo(150,-24);g.lineTo(150,-60);g.lineTo(240,0);g.lineTo(150,60);g.lineTo(150,24);g.lineTo(0,24);g.closePath();g.fill();g.restore();
+ brwT(g,o.line1,40,130,fit(g,o.line1,140,520),WH);brwT(g,o.line2,40,265,fit(g,o.line2,150,440),RD);
+ if(o.small){g.font='900 32px N';const w=g.measureText(o.small).width+40;rr(g,40,300,w,58,10);g.fillStyle=WH;g.fill();g.fillStyle=BK;g.textBaseline='middle';g.fillText(o.small,60,331);}
+}
 Promise.all(['700 40px F','900 40px N','italic 900 40px P'].map(f=>document.fonts.load(f))).then(()=>{
- const L={versus:L_versus,badge:L_badge,checklist:L_checklist,headline:L_headline,tag:L_tag,decoy:L_decoy,phonetrap:L_phonetrap,brw_headline:L_brw_headline,brw_phonetrap:L_brw_phonetrap,brw_badge:L_brw_badge,brw_gear:L_brw_gear,brw_book:L_brw_book,brw_ships:L_brw_ships,brw_domino:L_brw_domino,brw_letter:L_brw_letter,brw_reaction:L_brw_reaction,brw_tablet:L_brw_tablet,brw_helmet:L_brw_helmet,brw_rock:L_brw_rock,brw_xray:L_brw_xray,brw_iceman:L_brw_iceman,brw_synod:L_brw_synod,brw_agincourt:L_brw_agincourt,brw_mona:L_brw_mona};
+ const L={versus:L_versus,badge:L_badge,checklist:L_checklist,headline:L_headline,tag:L_tag,decoy:L_decoy,phonetrap:L_phonetrap,brw_headline:L_brw_headline,brw_roanoke:L_brw_roanoke,brw_phonetrap:L_brw_phonetrap,brw_badge:L_brw_badge,brw_gear:L_brw_gear,brw_book:L_brw_book,brw_ships:L_brw_ships,brw_domino:L_brw_domino,brw_letter:L_brw_letter,brw_reaction:L_brw_reaction,brw_tablet:L_brw_tablet,brw_helmet:L_brw_helmet,brw_rock:L_brw_rock,brw_xray:L_brw_xray,brw_iceman:L_brw_iceman,brw_synod:L_brw_synod,brw_agincourt:L_brw_agincourt,brw_mona:L_brw_mona};
  (SPEC.concepts||[]).forEach((c,i)=>{const g=mk('t'+(i+1));L[c.layout](g,c)});window.DONE=true;});
 </script></body></html>
