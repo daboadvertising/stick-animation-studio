@@ -19,6 +19,7 @@ import * as SY from './synod.js';
 import * as AG from './agincourt.js';
 import * as LV from './louvre.js';
 import * as RK from './roanoke.js';
+import * as CP from './corpses.js';
 import { CHANNEL } from './channel.js';
 export const ACC = '#f07a1a', INK = '#141414', W = () => E.W, H = () => E.H;
 export const CAST = { QUIET: { item: 'scarf' }, LOUD: { items: ['tie', 'hair'] }, FRIEND: { items: ['bun'] }, BOSS: { items: ['tie', 'glasses'] }, LINCOLN: { items: ['tophat'] }, LINCOLNBARE: {}, MARY: { items: ['dress', 'ponytail'] }, BOOTH: { items: ['slouch'] }, RATHBONE: { items: ['kepi'] }, SOLDIER: { items: ['kepi'] }, SEWARD: { items: ['jawframe'] }, POWELL: {}, JOHNSON: { items: ['glasses'] }, SHERMAN: { items: ['kepi'] }, WOMAN: { items: ['dress', 'ponytail'] }, YOU: { item: 'scarf' }, SENECA: { items: ['toga'] }, NERO: { items: ['toga', 'laurel'], trim: R.purple }, CLAUDIUS: { items: ['toga', 'laurel'], trim: R.red }, PAULINUS: { items: ['toga'], trim: R.gold },
@@ -37,6 +38,7 @@ const SETS = { forum, study, island, palace, port, garden, bedroom: (g, t, c, o)
   shore: RK.shore, sea: RK.sea, fort: RK.fort, quay: RK.quay, whitehall: RK.whitehall, dig: RK.dig, bmlab: RK.bmlab, ncmap: RK.ncmap, atlantic: RK.atlantic,
   gallery: LV.gallery, stairwell: LV.stairwell, paris: LV.paris, garret: LV.garret, records: LV.records, hotel: LV.hotel, mudfield: AG.mudfield, battlemap: AG.battlemap, nfrance: AG.nfrance, harfleur: AG.harfleur, camp: AG.camp, basilica: SY.basilica, crypt: SY.crypt, tiber: SY.tiber, prison: SY.prison, stpeters: SY.stpeters, italy: (g, t, c, o) => SY.italy(g, t, c, o),
   stormsea: AN.stormsea, seabed: AN.seabed, museum: AN.museum, greecemap: (g) => AN.greeceMap(g),
+  churchyard: CP.churchyard, church: CP.church, hall: CP.hall, lakeside: CP.lakeside, cornfield: CP.cornfield, hospital: CP.hospital, highway: CP.highway, farm: CP.farm, auction: CP.auction, milan: CP.milan, recoleta: CP.recoleta,
   techoffice: TC.techoffice, oldlab: TC.oldlab,
   mall: SH.mall, cinema: SH.cinema, checkout: SH.checkout, forest: SH.forest,
   party: MD.party, dinner: MD.dinner, meeting: MD.meeting, cafe: MD.cafe, stage: MD.stage, park: MD.park,
