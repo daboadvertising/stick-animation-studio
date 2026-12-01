@@ -16,7 +16,7 @@ Read `ENGINE/ENGINE_REFERENCE.md` (the shot API) and `ENGINE/PROP_INDEX.md` (set
 
 ## New props
 Create `kit/lib/<topic>.js` in the workspace (`~/stick-studio`) and export draw functions `(g, x, y, s, t, opts)`.
-Use thick INK outlines and the `ACC` accent. Fill shapes pale only if they must stay pale in noir.
+Use thick INK outlines, the `ACC` accent and the locked palette in `engine/channel.json` (`engine/STYLE.md`). Fill shapes pale only if they must stay pale in noir.
 Register any new set in `engine.js` `SETS`, then copy the lib into the project with `cp -r kit/lib projects/<slug>/scenes/lib`.
 
 ## QC loop
