@@ -20,6 +20,7 @@ import * as AG from './agincourt.js';
 import * as LV from './louvre.js';
 import * as RK from './roanoke.js';
 import * as CP from './corpses.js';
+import * as DS from './disasters.js';
 import { CHANNEL } from './channel.js';
 export const ACC = '#f07a1a', INK = '#141414', W = () => E.W, H = () => E.H;
 export const CAST = { QUIET: { item: 'scarf' }, LOUD: { items: ['tie', 'hair'] }, FRIEND: { items: ['bun'] }, BOSS: { items: ['tie', 'glasses'] }, LINCOLN: { items: ['tophat'] }, LINCOLNBARE: {}, MARY: { items: ['dress', 'ponytail'] }, BOOTH: { items: ['slouch'] }, RATHBONE: { items: ['kepi'] }, SOLDIER: { items: ['kepi'] }, SEWARD: { items: ['jawframe'] }, POWELL: {}, JOHNSON: { items: ['glasses'] }, SHERMAN: { items: ['kepi'] }, WOMAN: { items: ['dress', 'ponytail'] }, YOU: { item: 'scarf' }, SENECA: { items: ['toga'] }, NERO: { items: ['toga', 'laurel'], trim: R.purple }, CLAUDIUS: { items: ['toga', 'laurel'], trim: R.red }, PAULINUS: { items: ['toga'], trim: R.gold },
@@ -39,6 +40,7 @@ const SETS = { forum, study, island, palace, port, garden, bedroom: (g, t, c, o)
   gallery: LV.gallery, stairwell: LV.stairwell, paris: LV.paris, garret: LV.garret, records: LV.records, hotel: LV.hotel, mudfield: AG.mudfield, battlemap: AG.battlemap, nfrance: AG.nfrance, harfleur: AG.harfleur, camp: AG.camp, basilica: SY.basilica, crypt: SY.crypt, tiber: SY.tiber, prison: SY.prison, stpeters: SY.stpeters, italy: (g, t, c, o) => SY.italy(g, t, c, o),
   stormsea: AN.stormsea, seabed: AN.seabed, museum: AN.museum, greecemap: (g) => AN.greeceMap(g),
   churchyard: CP.churchyard, church: CP.church, hall: CP.hall, lakeside: CP.lakeside, cornfield: CP.cornfield, hospital: CP.hospital, highway: CP.highway, farm: CP.farm, auction: CP.auction, milan: CP.milan, recoleta: CP.recoleta,
+  boston: DS.boston, strasbourg: DS.strasbourg, shrine: DS.shrine, erfurt: DS.erfurt, classroom: DS.classroom, kashasha: DS.kashasha, thames: DS.thames, commons: DS.commons, sewers: DS.sewers, brewery: DS.brewery, stgiles: DS.stgiles, courtroom: DS.courtroom,
   techoffice: TC.techoffice, oldlab: TC.oldlab,
   mall: SH.mall, cinema: SH.cinema, checkout: SH.checkout, forest: SH.forest,
   party: MD.party, dinner: MD.dinner, meeting: MD.meeting, cafe: MD.cafe, stage: MD.stage, park: MD.park,
@@ -256,8 +258,8 @@ function noir(g, invert) { const c = g.canvas, img = g.getImageData(0, 0, c.widt
     const L = 0.299 * r + 0.587 * gg + 0.114 * b, v = invert ? 255 - L : L; let s = (v - 70) / 115; s = s < 0 ? 0 : s > 1 ? 1 : s; s = s * s * (3 - 2 * s); const o = 255 * s; d[i] = o; d[i + 1] = o; d[i + 2] = o; }
   g.putImageData(img, 0, 0); }
 export function shot(id, spec) { registerShot(id, { draw(g, t, info) { const cz = spec.cam || {}, u = ease.inOut(t / info.dur), cam = { z: cz.z ? lerp(cz.z[0], cz.z[1], u) : lerp(1, 1.06, u), x: cz.x ? lerp(cz.x[0], cz.x[1], u) : 20 * Math.sin(t * 0.4), y: cz.y ? lerp(cz.y[0], cz.y[1], u) : 0 };
-  const set = spec.set || 'board', gy = GY(set), sf = SETS[set]; let r = {};
-  if (spec.blur) blurLayer(g, spec.blur, (g) => sf(g, t, { z: 1.4, x: cam.x * 2, y: -100 }, spec.so || {})); else r = sf(g, t, cam, spec.so || {}) || {};
+  const set = spec.set || 'board', gy = GY(set), sf = SETS[set]; let r = {}; const so = typeof spec.so === 'function' ? spec.so(t, info) || {} : spec.so || {};
+  if (spec.blur) blurLayer(g, spec.blur, (g) => sf(g, t, { z: 1.4, x: cam.x * 2, y: -100 }, so)); else r = sf(g, t, cam, so) || {};
   if (spec.blur) veil(g, spec.veilCol || (['dark', 'map'].includes(set) ? '#000' : '#f5f2ec'), spec.veil ?? 0.45);
   const figGY = r.GY ?? gy; const figs = spec.figs || [];
   if (['board', 'parch', 'dark', 'map', 'split'].includes(set) || spec.blur) figs.forEach((d) => drawFig(g, t, info, d, figGY)); else layer(g, cam, 1, (g) => figs.forEach((d) => drawFig(g, t, info, d, figGY)));

@@ -102,7 +102,7 @@ async function renderStills() {
   const browser = await chromium.launch(LAUNCH), page = await openPlayer(browser);
   const dir = path.join(BUILD, args.sheet ? 'sheets' : 'stills'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
   const targets = args.sheet
-    ? (await page.evaluate('window.SHOT_LIST')).map((s) => ({ t: s.start + (s.end - s.start) * 0.45, label: `${s.id}  ${s.start.toFixed(1)}s${s.ok ? '' : '  (NO SCENE)'}` }))
+    ? (await page.evaluate('window.SHOT_LIST')).map((s) => ({ t: s.start + (s.end - s.start) * Number(process.env.SHEET_FRAC || 0.45), label: `${s.id}  ${s.start.toFixed(1)}s${s.ok ? '' : '  (NO SCENE)'}` }))
     : String(args.stills || '1').split(',').map(Number).map((t) => ({ t, label: `${t}s` }));
   const all = [];
   for (const tg of targets) { const img = await frame(page, Math.round(tg.t * FPS)); fs.writeFileSync(path.join(dir, `${tg.label.split(' ')[0].replace(/[^\w.]/g, '')}_${tg.t.toFixed(2)}.${FORMAT}`), img); all.push({ img, label: tg.label }); }

@@ -39,6 +39,12 @@ sets/flat.js — clean & bright flat sets: off-white backgrounds, light-grey sha
 
 `C`, `GYf`, `dots`, `calendar`, `bedroom`, `street`, `rainFlat`, `curve`, `lab`, `board`, `bubble`, `signpost`
 
+## disasters.js
+disasters.js — strange-disaster sets & props (Boston 1919 molasses tank, Strasbourg 1518, Erfurt 1184 latrine hall, Kashasha school 1962, Thames 1858, London 1814 brewery and St Giles flood
+
+Sets: `boston`, `strasbourg`, `shrine`, `erfurt`, `classroom`, `kashasha`, `thames`, `commons`, `sewers`, `brewery`, `stgiles`, `courtroom`
+Props: `molassesWave`, `beerWave`, `flood`, `tank` (burst, paint), `rivets`, `vat` (slip, burst), `barrel`, `tankard`, `fireboat`, `redShoes`, `ryeLoaf`, `laughRipple`, `stinkLines`, `pipe`, `bucket`, `pump`, `smallCoffin`, `teaTable`, `coinSack`, `storyIcon`, `iconRow`, `tzMap`, `timberHouse`, `handAt`
+
 ## greece.js
 greece.js — Greco-Persian war sets & props (the pass at Thermopylae, mountain path at night, Persian camp,
 
