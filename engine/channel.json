@@ -3,9 +3,49 @@
   "name_right": "SENSE",
   "channel_name": "StickSense",
   "tagline": "Big ideas. Simple sticks.",
-  "accent": "#e8141e",
-  "theme": "noir",
+  "accent": "#f07a1a",
+  "theme": "classic",
   "language": "English (UK spelling)",
   "voice": "Natural storyteller: contractions, 'you' and 'I', honest reactions, light humour, varied rhythm.",
-  "rules": ["Facts must be accurate; real accounts only; flag theories and approximate dates", "No chapter cards", "Thumbnails: StoryScene formula"]
+  "rules": [
+    "Facts must be accurate; real accounts only; flag theories and approximate dates",
+    "No chapter cards",
+    "Locked style: classic theme and the palette above for every video, Short and thumbnail (see engine/STYLE.md)",
+    "Thumbnails: light warm scene from the video's own sets, figure on the left half, 2-3 words on the right in black with one red keyword; no noir, arrows or badges"
+  ],
+  "palette": {
+    "_locked": "2026-12-01, from Famous Corpses That Went Missing. Every new video, Short and thumbnail uses these colours. Change only on purpose.",
+    "ink": "#141414",
+    "ink_far": "#3a3a3a",
+    "face": "#ffffff",
+    "accent": "#f07a1a",
+    "red": "#d9483b",
+    "label_grey": "#6f695e",
+    "paper": "#f4efe4",
+    "background": "#f7f0e2",
+    "sky_top": "#f8e6bf",
+    "sky_low": "#fbf1da",
+    "ochre": "#e9c98c",
+    "cream": "#f3e4c4",
+    "stone": "#d9d1c1",
+    "mid_grey": "#9a9488",
+    "grass": "#cdd79c",
+    "grass_dark": "#b9c785",
+    "soil": "#b98f62",
+    "soil_dark": "#8d6a45",
+    "wood": "#a0703f",
+    "marble": "#ece6da",
+    "tile": "#f2e3a6",
+    "card": "#ffffff",
+    "card_line": "#d9d3c7",
+    "text": "#2a2a2a",
+    "thumb_text": "#141414",
+    "thumb_keyword": "#d9483b",
+    "thumb_text_outline": "#fffaf0"
+  },
+  "fonts": {
+    "title": "Fredoka",
+    "ui": "Nunito 900",
+    "serif": "Playfair Display"
+  }
 }

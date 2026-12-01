@@ -10,7 +10,7 @@ ENGINE is `<this skill's base>/../../engine`. The renderer is `ENGINE/kit/thumbs
 1. **Scene:** one key moment from the video, drawn in the same stick style: the setting, the main figure and the key object. Use bold, thick white shapes on black, with few thin details.
 2. **Red arrow and circle:** on the **clue or hook**. Never point at the final payoff: if the payoff is the axe, point at the wound.
 3. **Text:** 2–4 huge words, ideally a question ("WHO SHOT HIM?"), white plus accent, top-left. It must complement the title and never repeat it. Add a small white tag strip for context ("5,300 YEARS AGO").
-4. **Palette:** strictly the channel palette (noir: black, white, accent). No greys.
+4. **Palette:** strictly the locked channel palette in `engine/channel.json` (see `engine/STYLE.md`): light warm scene, black text with one red `#d9483b` keyword. If the channel theme is noir, use black, white and the accent only.
 5. **Readability:** keep the bottom-right corner clear for the duration badge, and check `feed_preview_phone-size.png`.
 
 ## Building it

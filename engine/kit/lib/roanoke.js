@@ -107,7 +107,7 @@ export function quay(g, t, cam, o = {}) { const gy = E.H * 0.8;
 // royal court
 export function whitehall(g, t, cam, o = {}) { const gy = E.H * 0.82;
   layer(g, cam, 0.35, (g) => { all(g, BG); g.fillStyle = CLAY; g.fillRect(-1600, -200, 5200, gy + 200); for (const x of [380, 1540]) { box(g, x - 150, 120, 300, 440, STONE, 6, 4); for (let i = 0; i < 4; i++) seg(g, [[x - 120, 170 + i * 100], [x + 120, 170 + i * 100]], 4, MID); poly(g, [[x - 150, 560], [x + 150, 560], [x, 640]], STONE); outline(g, [[x - 150, 560], [x, 640], [x + 150, 560]], 6, INK, false); }
-    box(g, 820, 160, 280, 120, ACC, 6, 6); text(g, 'E R', 960, 238, { size: 64, color: PAPER, font: FONTS.serif, weight: 900 }); });
+    if (o.cipher !== '') { box(g, 820, 160, 280, 120, ACC, 6, 6); text(g, o.cipher ?? 'E R', 960, 238, { size: 64, color: PAPER, font: FONTS.serif, weight: 900 }); } });
   layer(g, cam, 0.85, (g) => { g.fillStyle = STONE; g.fillRect(-1600, gy, 5200, 600); seg(g, [[-1600, gy], [3600, gy]], 8, INK); box(g, 700, gy - 40, 520, 40, DARKG, 6, 4); box(g, 860, gy - 340, 200, 300, WOOD, 7, 10); box(g, 840, gy - 150, 240, 40, WOOD, 6, 6); });
   return { GY: gy - 40 }; }
 // dig: Hatteras dunes, tent, trench with string grid
