@@ -141,7 +141,7 @@ def make_project(slug, voice, words, aspect, style, title, captions):
     ext = os.path.splitext(voice)[1].lower() or '.mp3'; shutil.copy2(voice, os.path.join(root, 'input', 'voiceover' + ext))
     vdur = probe(voice); total = round(max(vdur + 0.6, words[-1]['end'] + 1.5 if words else vdur), 3)
     save(os.path.join(root, 'config.json'), {'title': title, 'aspect': aspect, 'resolution': '1080p', 'fps': 24, 'style': style, 'voiceover': 'input/voiceover' + ext,
-         'duration': total, 'captions': captions, 'bars': 'none', 'fadeIn': 0.5, 'fadeOut': 0.8, 'music': {'enabled': True, 'gainDb': -17}, 'sfx': {'enabled': True, 'gainDb': -6}, 'loudness': -14})
+         'duration': total, 'captions': captions, 'bars': 'none', 'fadeIn': 0.5, 'fadeOut': 0.8, 'music': {'enabled': False, 'gainDb': -17}, 'sfx': {'enabled': False, 'gainDb': -6}, 'loudness': -14})
     save(os.path.join(root, 'timeline', 'words.json'), {'words': words})
     save(os.path.join(root, 'timeline', 'sentences.json'), [{k: v for k, v in s.items() if k != 'words'} for s in sentences(words)])
     gs = beats(words); shots = []
