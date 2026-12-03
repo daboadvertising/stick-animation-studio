@@ -85,3 +85,10 @@ tech.js — attention-economy / app-design props (phones, feeds, pop-ups, streak
 
 `techoffice`, `oldlab`, `skinnerBox`, `laptop`, `spread`, `phone`, `popup`, `streak`, `feed`, `slot`, `spinner`, `stopSign`, `filmCard`
 
+## wars.js
+wars.js — sets & props for "Wars Named After a Cake, a Pig and a Bucket" (16:9): Tacubaya pastry shop, Caribbean brigs, Modena/Bologna, Greek–Bulgarian border, San Juan Island, Honduras–El Salvador, Veracruz, Santa Anna's leg. Sets are registered in engine.js SETS (Italy is `italy2`).
+
+Sets: `pastry`, `caribbean`, `italy2`, `zappolino`, `bwell`, `border`, `sanjuan`, `deck`, `stadium`, `trucks`, `tropic`, `veracruz`, `plaza`, `cerrogordo`, `vault`, `office`
+Props: `flag` (uk, us, spain, france, mexico, greece, bulgaria, pope, eagle, salvador, honduras, white), `brig`, `warship`, `earJar`, `woodBucket`, `well`, `pig`, `dog`, `football`, `cake`, `crushedCake`, `cakeShelf`, `displayCase`, `sentryBox`, `barrier`, `kegs`, `match`, `plane`, `truck`, `fortress`, `cannon`, `smoke`, `corkLeg`, `legCoffin`, `monument`, `statue`, `carriage`, `glassCase`, `folder`, `crosses`, `palm`
+picto items added: body `apron`, `kitblue`, `kitwhite`, `redcoat`, `bluecoat`, `braid`; head `toque`, `tricorn`, `bicorne`, `strawhat`, `shako`, `peaked`.
+Cue-based shot timing: `engine/build_shots.py` (see examples/wars_shots.js).
