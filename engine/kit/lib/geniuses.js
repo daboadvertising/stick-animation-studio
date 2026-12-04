@@ -158,7 +158,7 @@ export function needleHead(g, cx, cy, r, o = {}) { const k = o.k ?? 1, bulge = o
   // smile
   g.strokeStyle = '#fff'; g.lineWidth = r * 0.08; g.lineCap = 'round'; g.beginPath(); g.arc(0, r * 0.22, r * 0.3, 0.35, Math.PI - 0.35); g.stroke();
   // needle: enters from the left beside the eye
-  const len = r * 1.8, tipX = ex - er * 0.2, tipY = ey + er * 0.6; g.save(); g.beginPath(); g.rect(-r * 3, -r * 3, r * 3 + tipX + 4, r * 6); g.clip(); bodkin(g, tipX - len * (1 - k * 0.35) + len * 0.35 * k, tipY, len, 0, 1); g.restore();
+  const len = r * 1.8, tipX = ex - er * 0.2, tipY = ey + er * 0.6; g.save(); g.beginPath(); g.rect(-r * 3, -r * 3, r * 3 + tipX + 4, r * 6); g.clip(); const bs = r / 105, L = len * 1.25; bodkin(g, tipX - L * (1 - k * 0.35) + L * 0.35 * k, tipY, L / bs, 0, bs); g.restore();
   if (o.colours) rings(g, ex, ey, r / 260, t, o.colours);
   g.restore(); }
 // a figure-sized shawl worn over a picto figure (drawn after the figure)
