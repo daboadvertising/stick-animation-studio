@@ -40,8 +40,8 @@ export const LAMP = {
 // Tone curves, input -> output per channel, for warm and neutral pixels (the classic palette) ...
 const WARM = {
   r: [[0, 14], [20, 14], [90, 40], [150, 100], [207, 165], [239, 226], [246, 248], [255, 255]],
-  g: [[0, 12], [20, 12], [90, 22], [150, 60], [174, 88], [212, 140], [226, 164], [239, 234], [255, 255]],
-  b: [[0, 13], [20, 13], [90, 6], [132, 22], [170, 48], [198, 80], [228, 205], [242, 236], [255, 255]],
+  g: [[0, 12], [20, 12], [90, 22], [150, 60], [174, 88], [212, 140], [226, 170], [236, 212], [244, 236], [255, 255]],
+  b: [[0, 13], [20, 13], [90, 6], [132, 22], [170, 45], [198, 70], [220, 115], [228, 170], [238, 205], [246, 236], [255, 255]],
 };
 // ... and for cool pixels (sky, water, blue coats): brighter and a little more saturated, never amber.
 const COOL = {
@@ -69,11 +69,13 @@ export function lampGrade(g, o = {}) {
   const img = g.getImageData(0, 0, w, h), d = img.data, { mul, add } = lightMap(w, h, o), m = clamp(o.mix);
   for (let i = 0, p = 0; i < d.length; i += 4, p++) {
     const r = d[i], gg = d[i + 1], b = d[i + 2], k = clamp((b - r) / 40 + 0.35); // 0 warm .. 1 cool
-    const lum = (r + gg + b) / 765, hi = lum > 0.93 ? (lum - 0.93) / 0.07 : 0; // whites stay white
+    const lum = (r + gg + b) / 765, hi = lum > 0.975 ? (lum - 0.975) / 0.025 : 0; // whites stay white
     const mx = Math.max(r, gg, b), sat = mx ? (mx - Math.min(r, gg, b)) / mx : 0, lit = clamp((lum - 0.18) / 0.35); // blacks and strong colours take no bloom
     const L = mul[p] + (1 - mul[p]) * hi * 0.85, A = add[p] * (1 - hi) * lit * lit * (1 - sat * 0.8);
-    let R = (LUT.wr[r] * (1 - k) + LUT.cr[r] * k) * L, G = (LUT.wg[gg] * (1 - k) + LUT.cg[gg] * k) * L, B = (LUT.wb[b] * (1 - k) + LUT.cb[b] * k) * L;
+    const Lg = L < 1 ? L ** 1.15 : L, Lb = L < 1 ? L ** 1.5 : L; // shadows fall to warm brown, not grey
+    let R = (LUT.wr[r] * (1 - k) + LUT.cr[r] * k) * L, G = (LUT.wg[gg] * (1 - k) + LUT.cg[gg] * k) * Lg, B = (LUT.wb[b] * (1 - k) + LUT.cb[b] * k) * Lb;
     R += (255 - R) * A * 0.95; G += (210 - G) * A * 0.75; B += (90 - B) * A * 0.35; // amber bloom
+    const dn = ((p * 7919) % 17) / 8 - 1; R += dn; G += dn; B += dn; // fixed dither against banding
     d[i] = r + (R - r) * m; d[i + 1] = gg + (G - gg) * m; d[i + 2] = b + (B - b) * m;
   }
   g.putImageData(img, 0, 0); g.restore();
