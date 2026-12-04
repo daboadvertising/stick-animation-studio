@@ -16,7 +16,7 @@ After changing `channel.json`, run `python3 "$ENGINE/ss.py" install` again.
 ## 1. The pipeline (one video)
 1. **Ideas → script:** use the `scriptforge` skill (niche menu → 10 ideas → short script), then the `extended-script` skill (about 1,750 words in natural voice, with open loops and a loop map), and write the `shorts-hook` script at the same time.
 2. **Voiceover:** the user records the script and uploads the MP3. Save the exact script they recorded as a .txt file.
-3. **Build:** `python3 "$ENGINE/ss.py" new <slug> --voice <mp3> --script <txt> --aspect 16:9 --title "<title>"` (add `--theme noir` or `--theme classic`; the default comes from the profile).
+3. **Build:** `python3 "$ENGINE/ss.py" new <slug> --voice <mp3> --script <txt> --aspect 16:9 --title "<title>"` (the default theme comes from the profile: `lamplit`; add `--theme classic` for the old Famous Corpses look or `--theme noir` only on purpose).
    This transcribes with PocketSphinx and aligns every word, giving `timeline/words.json`, shot timing in `story/shots.json`, and an auto-draft in `scenes/shots/all.js`.
    An alignment match of 85% or more is good. If it's lower, tell the user which part differs from the recording.
 4. **Split long shots** at sentence ends (no shot over about 6.5 s), then **hand-design every shot**. This is the step that makes the video good. See `ENGINE/ENGINE_REFERENCE.md`, `ENGINE/PROP_INDEX.md` and the examples in `<base>/../../examples/` (`otzi_shots.js` is the gold standard).

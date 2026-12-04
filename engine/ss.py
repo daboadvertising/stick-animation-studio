@@ -27,7 +27,7 @@ def channel():
         if p and os.path.exists(p): return load(p)
     return {'name_left': 'STICK', 'name_right': 'SENSE', 'tagline': 'Big ideas. Simple sticks.', 'accent': '#e8141e'}
 def channel_js(c): return ("// channel.js — generated from channel.json by `ss.py install` (edit channel.json, not this file)\nexport const CHANNEL = "
-                           + json.dumps({'left': c.get('name_left', 'STICK'), 'right': c.get('name_right', 'SENSE'), 'tagline': c.get('tagline', ''), 'accent': c.get('accent', '#e8141e')}) + ';\nexport const PALETTE = ' + json.dumps(c.get('palette', {})) + ';\n')
+                           + json.dumps({'left': c.get('name_left', 'STICK'), 'right': c.get('name_right', 'SENSE'), 'tagline': c.get('tagline', ''), 'accent': c.get('accent', '#e8141e')}) + ';\nexport const PALETTE = ' + json.dumps(c.get('palette', {})) + ';\nexport const PALETTES = ' + json.dumps(c.get('palettes', {})) + ';\n')
 def die(m): print('✖ ' + m); sys.exit(1)
 def run(cmd, **kw):
     print('  $ ' + ' '.join(map(str, cmd))[:160]); r = subprocess.run(cmd, cwd=STUDIO, **kw)
@@ -292,7 +292,7 @@ def cmd_new(a):
     words = transcribe(voice, script, work); wj = os.path.join(work, 'words.json'); save(wj, {'words': words})
     vertical = a.aspect == '9:16'
     if os.path.exists(P(a.slug)): shutil.rmtree(P(a.slug))
-    make_project(a.slug, voice, words, a.aspect, 'noir' if (a.theme or channel().get('theme', 'classic')) == 'noir' else 'pictogram', a.title or a.slug.replace('-', ' ').title(), vertical)
+    make_project(a.slug, voice, words, a.aspect, {'noir': 'noir', 'lamplit': 'lamplit'}.get(a.theme or channel().get('theme', 'lamplit'), 'pictogram'), a.title or a.slug.replace('-', ' ').title(), vertical)
     split_markers(a.slug)
     c = load(P(a.slug, 'config.json'))
     if vertical: c['captionStyle'] = {'y': 1660, 'size': 70}
@@ -352,7 +352,7 @@ def cmd_short(a):
     print(f'✔ Short project projects/{slug}  ({DUR:.1f}s)\nNEXT:  python3 ss.py preview {slug}   then   python3 ss.py render {slug}')
 def cmd_thumbs(a):
     need_studio(); spec = load(a.spec)
-    if channel().get('theme', 'classic') != 'noir' and any(str(c.get('layout', '')).startswith('brw_') for c in spec.get('concepts', [])): print('⚠ brw_* layouts are black/red/white (noir). The channel style is locked to classic: see engine/STYLE.md for the classic scene-thumbnail method.')
+    if channel().get('theme', 'lamplit') != 'noir' and any(str(c.get('layout', '')).startswith('brw_') for c in spec.get('concepts', [])): print('⚠ brw_* layouts are black/red/white (noir). The channel style is locked to lamplit: see engine/STYLE.md for the lamp-lit thumbnail method.')
     out = os.path.join(DELIVER, f'{a.slug}_thumbs'); os.makedirs(out, exist_ok=True)
     html = open(os.path.join(KIT, 'kit', 'thumbs', 'thumbs.html')).read().replace('/*SPEC*/null', json.dumps(spec)).replace('/*CHANNEL*/null', json.dumps({'left': channel().get('name_left', 'STICK'), 'right': channel().get('name_right', 'SENSE'), 'accent': channel().get('accent', '#e8141e')}))
     page = os.path.join(KIT, 'kit', 'thumbs', '_render.html'); open(page, 'w').write(html)
@@ -368,7 +368,7 @@ def cmd_status(a):
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); sp = ap.add_subparsers(dest='cmd', required=True)
 sp.add_parser('install')
-x = sp.add_parser('new'); x.add_argument('slug'); x.add_argument('--voice', required=True); x.add_argument('--script', required=True); x.add_argument('--aspect', default='16:9', choices=['16:9', '9:16']); x.add_argument('--title'); x.add_argument('--force', action='store_true'); x.add_argument('--theme', default=None, choices=['noir', 'classic'], help='defaults to the locked channel theme in channel.json (classic: warm off-white, black figures, orange accent)')
+x = sp.add_parser('new'); x.add_argument('slug'); x.add_argument('--voice', required=True); x.add_argument('--script', required=True); x.add_argument('--aspect', default='16:9', choices=['16:9', '9:16']); x.add_argument('--title'); x.add_argument('--force', action='store_true'); x.add_argument('--theme', default=None, choices=['lamplit', 'classic', 'noir'], help='defaults to the locked channel theme in channel.json (lamplit: warm lamp-lit amber room, black figures with white eyes; classic: the old Famous Corpses off-white palette)')
 x = sp.add_parser('redraft'); x.add_argument('slug')
 x = sp.add_parser('preview'); x.add_argument('slug'); x.add_argument('--at')
 x = sp.add_parser('render'); x.add_argument('slug'); x.add_argument('--workers', type=int, default=max(1, min(6, (os.cpu_count() or 2) // 2)))

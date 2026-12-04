@@ -16,7 +16,7 @@ Read `ENGINE/ENGINE_REFERENCE.md` (the shot API) and `ENGINE/PROP_INDEX.md` (set
 
 ## New props
 Create `kit/lib/<topic>.js` in the workspace (`~/stick-studio`) and export draw functions `(g, x, y, s, t, opts)`.
-Use thick INK outlines, the `ACC` accent and the locked palette in `engine/channel.json` (`engine/STYLE.md`). Fill shapes pale only if they must stay pale in noir.
+Use thick INK outlines, the `ACC` accent and the locked palette in `engine/channel.json` (`engine/STYLE.md`). Under the lamplit theme draw sets in the classic cream palette and let `lampGrade` warm them; move the lamp per shot with `lamp: { x, y }` and pass `lamp: false` for night or map shots. Fill shapes pale only if they must stay pale in noir.
 Register any new set in `engine.js` `SETS`, then copy the lib into the project with `cp -r kit/lib projects/<slug>/scenes/lib`.
 
 ## QC loop

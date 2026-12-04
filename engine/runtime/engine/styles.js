@@ -8,5 +8,8 @@ export const STYLES = {
   // pictogram (a.k.a. classic): off-white backgrounds, black figures, orange accent
   pictogram: base('Pictogram', '#f07a1a', { vignette: 0.08, grain: 0.012 }),
 };
+// lamplit (channel default since 2026-12-04, from the vidIQ Newton thumbnail): the classic sets and figures, graded per shot by
+// kit/lib/lamplit.js lampGrade into a warm lamp-lit room (amber wood, white whites, near-black figures, dark brown edges).
+STYLES.lamplit = { ...base('Lamplit', '#f07a1a', { vignette: 0, grain: 0.01 }), ink: '#0e0c0d', lamp: { x: 0.24, y: 0.5, glow: 0.42, falloff: 0.85, mix: 1 } };
 STYLES.classic = STYLES.pictogram;
 export const STYLE_IDS = Object.keys(STYLES);

@@ -23,6 +23,7 @@ import * as CP from './corpses.js';
 import * as DS from './disasters.js';
 import * as WR from './wars.js';
 import * as GN from './geniuses.js';
+import * as LL from './lamplit.js';
 import { CHANNEL } from './channel.js';
 export const ACC = '#f07a1a', INK = '#141414', W = () => E.W, H = () => E.H;
 export const CAST = { QUIET: { item: 'scarf' }, LOUD: { items: ['tie', 'hair'] }, FRIEND: { items: ['bun'] }, BOSS: { items: ['tie', 'glasses'] }, LINCOLN: { items: ['tophat'] }, LINCOLNBARE: {}, MARY: { items: ['dress', 'ponytail'] }, BOOTH: { items: ['slouch'] }, RATHBONE: { items: ['kepi'] }, SOLDIER: { items: ['kepi'] }, SEWARD: { items: ['jawframe'] }, POWELL: {}, JOHNSON: { items: ['glasses'] }, SHERMAN: { items: ['kepi'] }, WOMAN: { items: ['dress', 'ponytail'] }, YOU: { item: 'scarf' }, SENECA: { items: ['toga'] }, NERO: { items: ['toga', 'laurel'], trim: R.purple }, CLAUDIUS: { items: ['toga', 'laurel'], trim: R.red }, PAULINUS: { items: ['toga'], trim: R.gold },
@@ -44,7 +45,7 @@ const SETS = { forum, study, island, palace, port, garden, bedroom: (g, t, c, o)
   churchyard: CP.churchyard, church: CP.church, hall: CP.hall, lakeside: CP.lakeside, cornfield: CP.cornfield, hospital: CP.hospital, highway: CP.highway, farm: CP.farm, auction: CP.auction, milan: CP.milan, recoleta: CP.recoleta,
   boston: DS.boston, strasbourg: DS.strasbourg, shrine: DS.shrine, erfurt: DS.erfurt, classroom: DS.classroom, kashasha: DS.kashasha, thames: DS.thames, commons: DS.commons, sewers: DS.sewers, brewery: DS.brewery, stgiles: DS.stgiles, courtroom: DS.courtroom,
   pastry: WR.pastry, caribbean: WR.caribbean, italy2: WR.italy, zappolino: WR.zappolino, bwell: WR.bwell, border: WR.border, sanjuan: WR.sanjuan, deck: WR.deck, stadium: WR.stadium, trucks: WR.trucks, tropic: WR.tropic, veracruz: WR.veracruz, plaza: WR.plaza, cerrogordo: WR.cerrogordo, vault: WR.vault, office: WR.office,
-  nstudy: GN.nstudy, nyhotel: GN.nyhotel, nypark: GN.nypark, franklin: GN.franklin, vienna: GN.vienna, flat: GN.flat, trinity: GN.trinity, hightable: GN.hightable, observatory: GN.observatory, castle: GN.castle, hugostudy: GN.hugostudy, restaurant: GN.restaurant, glutton: GN.glutton, beagle: GN.beagle, pampas: GN.pampas, gould: GN.gould, nightcity: GN.nightcity,
+  lamproom: LL.lamproom, nstudy: GN.nstudy, nyhotel: GN.nyhotel, nypark: GN.nypark, franklin: GN.franklin, vienna: GN.vienna, flat: GN.flat, trinity: GN.trinity, hightable: GN.hightable, observatory: GN.observatory, castle: GN.castle, hugostudy: GN.hugostudy, restaurant: GN.restaurant, glutton: GN.glutton, beagle: GN.beagle, pampas: GN.pampas, gould: GN.gould, nightcity: GN.nightcity,
   techoffice: TC.techoffice, oldlab: TC.oldlab,
   mall: SH.mall, cinema: SH.cinema, checkout: SH.checkout, forest: SH.forest,
   party: MD.party, dinner: MD.dinner, meeting: MD.meeting, cafe: MD.cafe, stage: MD.stage, park: MD.park,
@@ -268,7 +269,9 @@ export function shot(id, spec) { registerShot(id, { draw(g, t, info) { const cz 
   const figGY = r.GY ?? gy; const figs = spec.figs || [];
   if (['board', 'parch', 'dark', 'map', 'split'].includes(set) || spec.blur) figs.forEach((d) => drawFig(g, t, info, d, figGY)); else layer(g, cam, 1, (g) => figs.forEach((d) => drawFig(g, t, info, d, figGY)));
   if (r.fg) layer(g, cam, 1, r.fg);
+  const FX = spec.fx || [], drawFx = (o) => { const f = OV[o.t]; if (f) { g.save(); f(g, t, info, o); g.restore(); } };
+  if (E.style.lamp && spec.lamp !== false) { FX.filter((o) => o.under).forEach(drawFx); LL.lampGrade(g, { ...E.style.lamp, ...(typeof spec.lamp === 'object' ? spec.lamp : {}) }); }
   if (!['board', 'split', 'dark', 'stage', 'parch', 'map', 'cinema', 'drought', 'emed', 'india', 'italy', 'battlemap', 'nfrance', 'ncmap', 'atlantic'].includes(set) && spec.band !== false && (spec.fx || []).some((o) => ['title', 'label', 'serif', 'pill', 'bubble', 'stamp', 'meter'].includes(o.t) && (o.y ?? 999) < 340)) { const gr = g.createLinearGradient(0, 0, 0, 400); gr.addColorStop(0, 'rgba(250,248,244,0.94)'); gr.addColorStop(0.62, 'rgba(250,248,244,0.82)'); gr.addColorStop(1, 'rgba(250,248,244,0)'); g.fillStyle = gr; g.fillRect(0, 0, E.W, 400); }
-  (spec.fx || []).forEach((o) => { const f = OV[o.t]; if (f) { g.save(); f(g, t, info, o); g.restore(); } });
+  FX.filter((o) => !(o.under && E.style.lamp && spec.lamp !== false)).forEach(drawFx);
   if (E.styleId === 'noir') { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); noir(g, !['dark', 'stage', 'cinema'].includes(set)); g.restore(); }
 } }); }
