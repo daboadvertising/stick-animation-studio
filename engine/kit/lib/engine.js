@@ -22,6 +22,7 @@ import * as RK from './roanoke.js';
 import * as CP from './corpses.js';
 import * as DS from './disasters.js';
 import * as WR from './wars.js';
+import * as GN from './geniuses.js';
 import { CHANNEL } from './channel.js';
 export const ACC = '#f07a1a', INK = '#141414', W = () => E.W, H = () => E.H;
 export const CAST = { QUIET: { item: 'scarf' }, LOUD: { items: ['tie', 'hair'] }, FRIEND: { items: ['bun'] }, BOSS: { items: ['tie', 'glasses'] }, LINCOLN: { items: ['tophat'] }, LINCOLNBARE: {}, MARY: { items: ['dress', 'ponytail'] }, BOOTH: { items: ['slouch'] }, RATHBONE: { items: ['kepi'] }, SOLDIER: { items: ['kepi'] }, SEWARD: { items: ['jawframe'] }, POWELL: {}, JOHNSON: { items: ['glasses'] }, SHERMAN: { items: ['kepi'] }, WOMAN: { items: ['dress', 'ponytail'] }, YOU: { item: 'scarf' }, SENECA: { items: ['toga'] }, NERO: { items: ['toga', 'laurel'], trim: R.purple }, CLAUDIUS: { items: ['toga', 'laurel'], trim: R.red }, PAULINUS: { items: ['toga'], trim: R.gold },
@@ -43,6 +44,7 @@ const SETS = { forum, study, island, palace, port, garden, bedroom: (g, t, c, o)
   churchyard: CP.churchyard, church: CP.church, hall: CP.hall, lakeside: CP.lakeside, cornfield: CP.cornfield, hospital: CP.hospital, highway: CP.highway, farm: CP.farm, auction: CP.auction, milan: CP.milan, recoleta: CP.recoleta,
   boston: DS.boston, strasbourg: DS.strasbourg, shrine: DS.shrine, erfurt: DS.erfurt, classroom: DS.classroom, kashasha: DS.kashasha, thames: DS.thames, commons: DS.commons, sewers: DS.sewers, brewery: DS.brewery, stgiles: DS.stgiles, courtroom: DS.courtroom,
   pastry: WR.pastry, caribbean: WR.caribbean, italy2: WR.italy, zappolino: WR.zappolino, bwell: WR.bwell, border: WR.border, sanjuan: WR.sanjuan, deck: WR.deck, stadium: WR.stadium, trucks: WR.trucks, tropic: WR.tropic, veracruz: WR.veracruz, plaza: WR.plaza, cerrogordo: WR.cerrogordo, vault: WR.vault, office: WR.office,
+  nstudy: GN.nstudy, nyhotel: GN.nyhotel, nypark: GN.nypark, franklin: GN.franklin, vienna: GN.vienna, flat: GN.flat, trinity: GN.trinity, hightable: GN.hightable, observatory: GN.observatory, castle: GN.castle, hugostudy: GN.hugostudy, restaurant: GN.restaurant, glutton: GN.glutton, beagle: GN.beagle, pampas: GN.pampas, gould: GN.gould, nightcity: GN.nightcity,
   techoffice: TC.techoffice, oldlab: TC.oldlab,
   mall: SH.mall, cinema: SH.cinema, checkout: SH.checkout, forest: SH.forest,
   party: MD.party, dinner: MD.dinner, meeting: MD.meeting, cafe: MD.cafe, stage: MD.stage, park: MD.park,
