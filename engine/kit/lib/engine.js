@@ -27,6 +27,7 @@ import * as LL from './lamplit.js';
 import * as FK from './frankenstein.js';
 import * as TF from './toft.js';
 import * as DM from './diamonds.js';
+import * as MC from './mccurdy.js';
 import { CHANNEL } from './channel.js';
 export const ACC = '#f07a1a', INK = '#141414', W = () => E.W, H = () => E.H;
 export const CAST = { QUIET: { item: 'scarf' }, LOUD: { items: ['tie', 'hair'] }, FRIEND: { items: ['bun'] }, BOSS: { items: ['tie', 'glasses'] }, LINCOLN: { items: ['tophat'] }, LINCOLNBARE: {}, MARY: { items: ['dress', 'ponytail'] }, BOOTH: { items: ['slouch'] }, RATHBONE: { items: ['kepi'] }, SOLDIER: { items: ['kepi'] }, SEWARD: { items: ['jawframe'] }, POWELL: {}, JOHNSON: { items: ['glasses'] }, SHERMAN: { items: ['kepi'] }, WOMAN: { items: ['dress', 'ponytail'] }, YOU: { item: 'scarf' }, SENECA: { items: ['toga'] }, NERO: { items: ['toga', 'laurel'], trim: R.purple }, CLAUDIUS: { items: ['toga', 'laurel'], trim: R.red }, PAULINUS: { items: ['toga'], trim: R.gold },
@@ -49,6 +50,7 @@ const SETS = { forum, study, island, palace, port, garden, bedroom: (g, t, c, o)
   boston: DS.boston, strasbourg: DS.strasbourg, shrine: DS.shrine, erfurt: DS.erfurt, classroom: DS.classroom, kashasha: DS.kashasha, thames: DS.thames, commons: DS.commons, sewers: DS.sewers, brewery: DS.brewery, stgiles: DS.stgiles, courtroom: DS.courtroom,
   pastry: WR.pastry, caribbean: WR.caribbean, italy2: WR.italy, zappolino: WR.zappolino, bwell: WR.bwell, border: WR.border, sanjuan: WR.sanjuan, deck: WR.deck, stadium: WR.stadium, trucks: WR.trucks, tropic: WR.tropic, veracruz: WR.veracruz, plaza: WR.plaza, cerrogordo: WR.cerrogordo, vault: WR.vault, office: WR.office,
   mesa: DM.mesa, bankhall: DM.bankhall, gemshop: DM.gemshop, tradepost: DM.tradepost, drillworks: DM.drillworks, carriage: DM.carriage, sfstreet: DM.sfstreet,
+  funhouse: MC.funhouse, pike: MC.pike, morgue: MC.morgue, maine: MC.maine, barn: MC.barn, ranch: MC.ranch, parlour: MC.parlour, tent: MC.tent, crimemuseum: MC.crimemuseum, lobby: MC.lobby, warehouse: MC.warehouse, rushmore: MC.rushmore, boothill: MC.boothill, railnight: MC.railnight, banknight: MC.banknight, station: MC.station,
   cottage: TF.cottage, godalming: TF.godalming, bagnio: TF.bagnio, bagcorr: TF.bagcorr, coffee: TF.coffee,
   tambora: FK.tambora, geneva: FK.geneva, ocean: FK.ocean, village1816: FK.village1816, bedroom16: FK.bedroom16,
   lamproom: LL.lamproom, nstudy: GN.nstudy, nyhotel: GN.nyhotel, nypark: GN.nypark, franklin: GN.franklin, vienna: GN.vienna, flat: GN.flat, trinity: GN.trinity, hightable: GN.hightable, observatory: GN.observatory, castle: GN.castle, hugostudy: GN.hugostudy, restaurant: GN.restaurant, glutton: GN.glutton, beagle: GN.beagle, pampas: GN.pampas, gould: GN.gould, nightcity: GN.nightcity,
