@@ -29,6 +29,7 @@ import * as TF from './toft.js';
 import * as DM from './diamonds.js';
 import * as MC from './mccurdy.js';
 import * as DE from './demara.js';
+import * as FG from './fugates.js';
 import { CHANNEL } from './channel.js';
 export const ACC = '#f07a1a', INK = '#141414', W = () => E.W, H = () => E.H;
 export const CAST = { QUIET: { item: 'scarf' }, LOUD: { items: ['tie', 'hair'] }, FRIEND: { items: ['bun'] }, BOSS: { items: ['tie', 'glasses'] }, LINCOLN: { items: ['tophat'] }, LINCOLNBARE: {}, MARY: { items: ['dress', 'ponytail'] }, BOOTH: { items: ['slouch'] }, RATHBONE: { items: ['kepi'] }, SOLDIER: { items: ['kepi'] }, SEWARD: { items: ['jawframe'] }, POWELL: {}, JOHNSON: { items: ['glasses'] }, SHERMAN: { items: ['kepi'] }, WOMAN: { items: ['dress', 'ponytail'] }, YOU: { item: 'scarf' }, SENECA: { items: ['toga'] }, NERO: { items: ['toga', 'laurel'], trim: R.purple }, CLAUDIUS: { items: ['toga', 'laurel'], trim: R.red }, PAULINUS: { items: ['toga'], trim: R.gold },
@@ -53,6 +54,7 @@ const SETS = { forum, study, island, palace, port, garden, bedroom: (g, t, c, o)
   mesa: DM.mesa, bankhall: DM.bankhall, gemshop: DM.gemshop, tradepost: DM.tradepost, drillworks: DM.drillworks, carriage: DM.carriage, sfstreet: DM.sfstreet,
   funhouse: MC.funhouse, pike: MC.pike, morgue: MC.morgue, maine: MC.maine, barn: MC.barn, ranch: MC.ranch, parlour: MC.parlour, tent: MC.tent, crimemuseum: MC.crimemuseum, lobby: MC.lobby, warehouse: MC.warehouse, rushmore: MC.rushmore, boothill: MC.boothill, railnight: MC.railnight, banknight: MC.banknight, station: MC.station,
   sickbay: DE.sickbay, destroyer: DE.destroyer, cabin: DE.cabin, messdeck: DE.messdeck, cloister: DE.cloister, lecture: DE.lecture, recruit: DE.recruit, ward: DE.ward, kitchen: DE.kitchen, blaine: DE.blaine, cellblock: DE.cellblock, islandschool: DE.islandschool, radio: DE.radio, lawrence: DE.lawrence,
+  fcabin: FG.fcabin, hollow: FG.hollow, ridge: FG.ridge, gstore: FG.gstore, vessel: FG.vessel, alaska: FG.alaska, clinic: FG.clinic, library: FG.library, delivery: FG.delivery,
   cottage: TF.cottage, godalming: TF.godalming, bagnio: TF.bagnio, bagcorr: TF.bagcorr, coffee: TF.coffee,
   tambora: FK.tambora, geneva: FK.geneva, ocean: FK.ocean, village1816: FK.village1816, bedroom16: FK.bedroom16,
   lamproom: LL.lamproom, nstudy: GN.nstudy, nyhotel: GN.nyhotel, nypark: GN.nypark, franklin: GN.franklin, vienna: GN.vienna, flat: GN.flat, trinity: GN.trinity, hightable: GN.hightable, observatory: GN.observatory, castle: GN.castle, hugostudy: GN.hugostudy, restaurant: GN.restaurant, glutton: GN.glutton, beagle: GN.beagle, pampas: GN.pampas, gould: GN.gould, nightcity: GN.nightcity,
@@ -262,7 +264,7 @@ function drawFig(g, t, info, d, gy) { const c = CAST[d.who || 'PLAIN'] || {}; le
   if (!pose) { const ks = kp(info, d.p || 'stand').map(([a, b]) => [a, P(b)]); pose = breathe(posesAt(t, ks), t, d.still ? 0.3 : 1, d.seed || (x % 7)); }
   if (d.runInPlace) pose = walkPose(t * Math.PI * 2 * 1.6, { run: true });
   if (d.walkInPlace) pose = walkPose(t * Math.PI * 2 * 0.9);
-  picto(g, { ...c, x, y: (d.y ?? gy) + (d.dy || 0), s: d.s || 1.6, facing: d.f ?? 1, t, pose, rot: d.rot, expr: at(info, kp(info, d.e || 'neutral'), t), prop: d.prop ?? c.prop, item: d.item ?? c.item, items: d.items ?? c.items, trim: c.trim, alpha: d.a != null ? d.a : d.fadeAt != null ? 1 - 0.8 * prog(t, T(info, d.fadeAt), T(info, d.fadeAt) + 0.8) : null, sweat: d.sweat, wide: d.crawl, shadow: d.shadow, blink: (t % (2.9 + (d.seed || 0) * 0.3)) > 2.8, look: d.look, drink: d.drink, bite: d.bite }); }
+  FG.tinted(typeof d.col === 'function' ? d.col(t, info) : d.col, () => picto(g, { ...c, x, y: (d.y ?? gy) + (d.dy || 0), s: d.s || 1.6, facing: d.f ?? 1, t, pose, rot: d.rot, expr: at(info, kp(info, d.e || 'neutral'), t), prop: d.prop ?? c.prop, item: d.item ?? c.item, items: d.items ?? c.items, trim: c.trim, alpha: d.a != null ? d.a : d.fadeAt != null ? 1 - 0.8 * prog(t, T(info, d.fadeAt), T(info, d.fadeAt) + 0.8) : null, sweat: d.sweat, wide: d.crawl, shadow: d.shadow, blink: (t % (2.9 + (d.seed || 0) * 0.3)) > 2.8, look: d.look, drink: d.drink, bite: d.bite })); }
 
 // ---------- NOIR theme: black background · white figures · red accents (3-colour remap of the finished shot)
 const NOIR_RED = ((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)))(CHANNEL.accent || '#e8141e');
