@@ -77,6 +77,7 @@ export function picto(g, o) {
   if (has('hair')) { g.fillStyle = ink; g.beginPath(); g.ellipse(hx - 2, hy - 18, 27, 15, -0.15, Math.PI, Math.PI * 2); g.fill(); for (let i = 0; i < 4; i++) poly(g, [[hx - 22 + i * 13, hy - 26], [hx - 14 + i * 13, hy - 46 + (i % 2) * 6], [hx - 6 + i * 13, hy - 28]], ink); }
   if (has('bun')) { circle(g, hx - 18, hy - 22, 13, ink); }
   if (has('tophat')) { g.fillStyle = '#1a1a1a'; g.fillRect(hx - 20, hy - 94, 40, 70); seg(g, [[hx - 34, hy - 24], [hx + 34, hy - 24]], 7, '#1a1a1a'); g.fillStyle = '#6a6a6a'; g.fillRect(hx - 20, hy - 40, 40, 7); }
+  if (has('greykepi')) { poly(g, [[hx - 24, hy - 14], [hx - 20, hy - 40], [hx + 18, hy - 34], [hx + 24, hy - 14]], '#8d8a80'); seg(g, [[hx + 6, hy - 14], [hx + 36, hy - 10]], 7, '#141414'); }
   if (has('kepi')) { poly(g, [[hx - 24, hy - 14], [hx - 20, hy - 40], [hx + 18, hy - 34], [hx + 24, hy - 14]], '#3b5a8f'); seg(g, [[hx + 6, hy - 14], [hx + 36, hy - 10]], 7, '#141414'); }
   if (has('toque')) { g.fillStyle = '#ffffff'; g.strokeStyle = ink; g.lineWidth = 5; rr(g, hx - 22, hy - 62, 44, 42, 4); g.fill(); g.stroke(); for (const [dx, dy, r] of [[-16, -76, 18], [0, -86, 22], [16, -76, 18]]) { g.beginPath(); g.arc(hx + dx, hy + dy, r, 0, Math.PI * 2); g.fill(); g.stroke(); } g.fillRect(hx - 19, hy - 68, 38, 14); }
   if (has('tricorn')) { poly(g, [[hx - 40, hy - 18], [hx - 26, hy - 44], [hx, hy - 50], [hx + 26, hy - 44], [hx + 42, hy - 18], [hx, hy - 26]], '#1f1f1f'); seg(g, [[hx - 40, hy - 18], [hx + 42, hy - 18]], 5, '#e0b043'); }
