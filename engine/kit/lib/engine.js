@@ -32,6 +32,7 @@ import * as DE from './demara.js';
 import * as FG from './fugates.js';
 import * as HN from './hunley.js';
 import * as PS from './poisonsquad.js';
+import * as RV from './reavis.js';
 import { CHANNEL } from './channel.js';
 export const ACC = '#f07a1a', INK = '#141414', W = () => E.W, H = () => E.H;
 export const CAST = { QUIET: { item: 'scarf' }, LOUD: { items: ['tie', 'hair'] }, FRIEND: { items: ['bun'] }, BOSS: { items: ['tie', 'glasses'] }, LINCOLN: { items: ['tophat'] }, LINCOLNBARE: {}, MARY: { items: ['dress', 'ponytail'] }, BOOTH: { items: ['slouch'] }, RATHBONE: { items: ['kepi'] }, SOLDIER: { items: ['kepi'] }, SEWARD: { items: ['jawframe'] }, POWELL: {}, JOHNSON: { items: ['glasses'] }, SHERMAN: { items: ['kepi'] }, WOMAN: { items: ['dress', 'ponytail'] }, YOU: { item: 'scarf' }, SENECA: { items: ['toga'] }, NERO: { items: ['toga', 'laurel'], trim: R.purple }, CLAUDIUS: { items: ['toga', 'laurel'], trim: R.red }, PAULINUS: { items: ['toga'], trim: R.gold },
@@ -57,6 +58,7 @@ const SETS = { forum, study, island, palace, port, garden, bedroom: (g, t, c, o)
   funhouse: MC.funhouse, pike: MC.pike, morgue: MC.morgue, maine: MC.maine, barn: MC.barn, ranch: MC.ranch, parlour: MC.parlour, tent: MC.tent, crimemuseum: MC.crimemuseum, lobby: MC.lobby, warehouse: MC.warehouse, rushmore: MC.rushmore, boothill: MC.boothill, railnight: MC.railnight, banknight: MC.banknight, station: MC.station,
   sickbay: DE.sickbay, destroyer: DE.destroyer, cabin: DE.cabin, messdeck: DE.messdeck, cloister: DE.cloister, lecture: DE.lecture, recruit: DE.recruit, ward: DE.ward, kitchen: DE.kitchen, blaine: DE.blaine, cellblock: DE.cellblock, islandschool: DE.islandschool, radio: DE.radio, lawrence: DE.lawrence,
   basement: PS.basement, wlab: PS.wlab, office: PS.office, vstage: PS.stage, prez: PS.prez, dcdome: PS.capitol,
+  surveyor: RV.surveyor, archive: RV.archive, azfarm: RV.farm, mine: RV.mine, arizola: RV.arizola, camptent: RV.tent, madrid: RV.madrid, desertrail: RV.desertrail,
   subcut: HN.subcut, harbor: HN.harbor, sloop: HN.sloop, conlab: HN.conlab, shiloh: HN.shiloh, magnolia: HN.magnolia,
   fcabin: FG.fcabin, hollow: FG.hollow, ridge: FG.ridge, gstore: FG.gstore, vessel: FG.vessel, alaska: FG.alaska, clinic: FG.clinic, library: FG.library, delivery: FG.delivery,
   cottage: TF.cottage, godalming: TF.godalming, bagnio: TF.bagnio, bagcorr: TF.bagcorr, coffee: TF.coffee,
