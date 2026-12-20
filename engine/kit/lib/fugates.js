@@ -36,11 +36,13 @@ export function who(g, o, col) { tinted(col, () => picto(g, o)); }
 export function faceBig(g, x, y, s, pose, mode = 'bulge', f = 1, o = {}, col = INK) { const P = typeof pose === 'string' ? POSES[pose] : pose; const [hx, hy] = pictoHead({ x, y, s, pose: P, facing: f }); const r = 25 * s; g.save(); g.translate(hx + 2 * s * f, hy);
   circle(g, 0, 0, r * 1.02, col); if (col !== INK) ring(g, 0, 0, r * 1.02, Math.max(3, r * 0.07), INK);
   const ey = -0.12 * r;
-  for (const ex of [-0.36, 0.36]) { const er = r * (mode === 'calm' || mode === 'smile' ? 0.22 : 0.31); circle(g, ex * r, ey, er, '#fdfdfd');
+  if (mode === 'sing') { g.strokeStyle = '#fdfdfd'; g.lineWidth = r * 0.1; g.lineCap = 'round'; for (const ex of [-0.36, 0.36]) { g.beginPath(); g.arc(ex * r, ey + r * 0.06, r * 0.17, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); } }
+  else for (const ex of [-0.36, 0.36]) { const er = r * (mode === 'calm' || mode === 'smile' ? 0.22 : 0.31); circle(g, ex * r, ey, er, '#fdfdfd');
     if (mode === 'bulge' || mode === 'scream') { g.strokeStyle = '#d8262a'; g.lineWidth = 2.2 * s / 2; for (const a of [0.3, 1.2, 2.4, 3.4, 4.6, 5.6]) { g.beginPath(); g.moveTo(ex * r + Math.cos(a) * er * 0.95, ey + Math.sin(a) * er * 0.95); g.lineTo(ex * r + Math.cos(a + 0.2) * er * 0.5, ey + Math.sin(a + 0.2) * er * 0.5); g.stroke(); } }
     circle(g, ex * r + (o.look || 0) * er * 0.4, ey + 0.04 * r, r * 0.08, INK); }
   g.fillStyle = '#fdfdfd'; g.strokeStyle = '#fdfdfd'; g.lineCap = 'round';
-  if (mode === 'scream') { g.beginPath(); g.ellipse(0, r * 0.48, r * 0.24, r * 0.32, 0, 0, Math.PI * 2); g.fill(); circle(g, 0, r * 0.56, r * 0.13, '#8a1a1a'); }
+  if (mode === 'sing') { g.beginPath(); g.ellipse(0, r * 0.46, r * 0.2 + Math.sin((o.t || 0) * 9) * r * 0.03, r * 0.26 + Math.sin((o.t || 0) * 7) * r * 0.05, 0, 0, Math.PI * 2); g.fill(); circle(g, 0, r * 0.52, r * 0.1, '#8a1a1a'); }
+  else if (mode === 'scream') { g.beginPath(); g.ellipse(0, r * 0.48, r * 0.24, r * 0.32, 0, 0, Math.PI * 2); g.fill(); circle(g, 0, r * 0.56, r * 0.13, '#8a1a1a'); }
   else if (mode === 'grin') { g.beginPath(); g.moveTo(-r * 0.5, r * 0.28); g.quadraticCurveTo(0, r * 0.95, r * 0.5, r * 0.28); g.closePath(); g.fill(); }
   else if (mode === 'calm' || mode === 'smile') { g.lineWidth = r * 0.08; g.beginPath(); g.moveTo(-r * 0.3, r * 0.36); g.quadraticCurveTo(0, r * (mode === 'smile' ? 0.7 : 0.58), r * 0.3, r * 0.36); g.stroke(); }
   else { g.lineWidth = r * 0.08; g.beginPath(); g.moveTo(-r * 0.18, r * 0.5); g.quadraticCurveTo(0, r * 0.4, r * 0.18, r * 0.5); g.stroke(); }
