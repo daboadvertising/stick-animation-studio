@@ -35,6 +35,7 @@ import * as PS from './poisonsquad.js';
 import * as RV from './reavis.js';
 import * as MU from './murrieta.js';
 import * as CH from './cherry.js';
+import * as MM from './mumler.js';
 import { CHANNEL } from './channel.js';
 export const ACC = '#f07a1a', INK = '#141414', W = () => E.W, H = () => E.H;
 export const CAST = { QUIET: { item: 'scarf' }, LOUD: { items: ['tie', 'hair'] }, FRIEND: { items: ['bun'] }, BOSS: { items: ['tie', 'glasses'] }, LINCOLN: { items: ['tophat'] }, LINCOLNBARE: {}, MARY: { items: ['dress', 'ponytail'] }, BOOTH: { items: ['slouch'] }, RATHBONE: { items: ['kepi'] }, SOLDIER: { items: ['kepi'] }, SEWARD: { items: ['jawframe'] }, POWELL: {}, JOHNSON: { items: ['glasses'] }, SHERMAN: { items: ['kepi'] }, WOMAN: { items: ['dress', 'ponytail'] }, YOU: { item: 'scarf' }, SENECA: { items: ['toga'] }, NERO: { items: ['toga', 'laurel'], trim: R.purple }, CLAUDIUS: { items: ['toga', 'laurel'], trim: R.red }, PAULINUS: { items: ['toga'], trim: R.gold },
@@ -62,6 +63,7 @@ const SETS = { forum, study, island, palace, port, garden, bedroom: (g, t, c, o)
   basement: PS.basement, wlab: PS.wlab, office: PS.office, vstage: PS.stage, prez: PS.prez, dcdome: PS.capitol,
   surveyor: RV.surveyor, archive: RV.archive, azfarm: RV.farm, mine: RV.mine, arizola: RV.arizola, camptent: RV.tent, madrid: RV.madrid, desertrail: RV.desertrail,
   opera: CH.opera, stalls: CH.stalls, stagedoor: CH.stagedoor, iowafarm: CH.iowafarm, supreme: CH.supreme, bway: CH.bway,
+  mstudio: MM.mstudio, nycourt: MM.nycourt, jewelbench: MM.jewelbench, snowstreet: MM.snowstreet, waitroom: MM.waitroom, broadway: MM.broadway, gstairs: MM.gstairs, tombs: MM.tombs, pressroom: MM.pressroom, seance: MM.seance, barnumfire: MM.barnumfire,
   exhibit: MU.exhibit, goldriver: MU.goldriver, cantua: MU.cantua, anatomy: MU.anatomy, gunshop: MU.gunshop, sf1906: MU.sf1906, chamber: MU.chamber,
   subcut: HN.subcut, harbor: HN.harbor, sloop: HN.sloop, conlab: HN.conlab, shiloh: HN.shiloh, magnolia: HN.magnolia,
   fcabin: FG.fcabin, hollow: FG.hollow, ridge: FG.ridge, gstore: FG.gstore, vessel: FG.vessel, alaska: FG.alaska, clinic: FG.clinic, library: FG.library, delivery: FG.delivery,

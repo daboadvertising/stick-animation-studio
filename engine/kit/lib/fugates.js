@@ -41,6 +41,7 @@ export function faceBig(g, x, y, s, pose, mode = 'bulge', f = 1, o = {}, col = I
     if (mode === 'bulge' || mode === 'scream') { g.strokeStyle = '#d8262a'; g.lineWidth = 2.2 * s / 2; for (const a of [0.3, 1.2, 2.4, 3.4, 4.6, 5.6]) { g.beginPath(); g.moveTo(ex * r + Math.cos(a) * er * 0.95, ey + Math.sin(a) * er * 0.95); g.lineTo(ex * r + Math.cos(a + 0.2) * er * 0.5, ey + Math.sin(a + 0.2) * er * 0.5); g.stroke(); } }
     circle(g, ex * r + (o.look || 0) * er * 0.4, ey + 0.04 * r, r * 0.08, INK); }
   g.fillStyle = '#fdfdfd'; g.strokeStyle = '#fdfdfd'; g.lineCap = 'round';
+  if (mode === 'sad') { g.lineWidth = r * 0.08; for (const d of [-1, 1]) { g.beginPath(); g.moveTo(d * r * 0.62, -r * 0.46); g.lineTo(d * r * 0.2, -r * 0.62); g.stroke(); } }
   if (mode === 'sing') { g.beginPath(); g.ellipse(0, r * 0.46, r * 0.2 + Math.sin((o.t || 0) * 9) * r * 0.03, r * 0.26 + Math.sin((o.t || 0) * 7) * r * 0.05, 0, 0, Math.PI * 2); g.fill(); circle(g, 0, r * 0.52, r * 0.1, '#8a1a1a'); }
   else if (mode === 'scream') { g.beginPath(); g.ellipse(0, r * 0.48, r * 0.24, r * 0.32, 0, 0, Math.PI * 2); g.fill(); circle(g, 0, r * 0.56, r * 0.13, '#8a1a1a'); }
   else if (mode === 'grin') { g.beginPath(); g.moveTo(-r * 0.5, r * 0.28); g.quadraticCurveTo(0, r * 0.95, r * 0.5, r * 0.28); g.closePath(); g.fill(); }

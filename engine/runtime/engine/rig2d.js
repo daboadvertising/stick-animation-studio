@@ -80,7 +80,7 @@ export function walkPose(phase, o = {}) {
 // ----- faces -----
 export const EXPR = {
   neutral: { eyes: 'dot', mouth: 'smallSmile' }, happy: { eyes: 'arc', mouth: 'grin' }, joy: { eyes: 'arc', brows: 'up', mouth: 'grin' },
-  smile: { eyes: 'dot', mouth: 'smile' }, surprised: { eyes: 'ring', brows: 'up', mouth: 'o' }, shocked: { eyes: 'big', brows: 'up', mouth: 'oBig' },
+  suspicious: { eyes: 'dot', brows: 'mixed', mouth: 'smallFlat' }, smile: { eyes: 'dot', mouth: 'smile' }, surprised: { eyes: 'ring', brows: 'up', mouth: 'o' }, shocked: { eyes: 'big', brows: 'up', mouth: 'oBig' },
   scared: { eyes: 'ring', brows: 'worried', mouth: 'wavy' }, worried: { eyes: 'dot', brows: 'worried', mouth: 'wavy' }, nervous: { eyes: 'dot', brows: 'worried', mouth: 'flat', sweat: true },
   angry: { eyes: 'dot', brows: 'angry', mouth: 'flat' }, determined: { eyes: 'dot', brows: 'angry', mouth: 'smallFlat' }, sad: { eyes: 'dot', brows: 'worried', mouth: 'frown' },
   cry: { eyes: 'shut', brows: 'worried', mouth: 'frown', tears: true }, smirk: { eyes: 'dot', mouth: 'smirk' }, sleepy: { eyes: 'shut', mouth: 'flat' },
@@ -105,10 +105,10 @@ export function face(g, hx, hy, r, o = {}) {
     circle(g, x + look[0] * r * 0.05, ey + look[1] * r * 0.05, r * 0.125 * k, col);
   });
   const by = ey - r * 0.3, bw = r * 0.15, line = (x, tilt) => seg(g, [[x - bw, by + tilt], [x + bw, by - tilt]], r * 0.075, col), up = (x) => arc(x, by + r * 0.12, r * 0.15, Math.PI * 1.2, Math.PI * 1.8, r * 0.07);
-  if (brows === 'worried') { line(xs[0], -r * 0.06); line(xs[1], r * 0.06); }
-  else if (brows === 'angry') { line(xs[0], r * 0.08); line(xs[1], -r * 0.08); }
+  if (brows === 'worried') { line(xs[0], r * 0.07); line(xs[1], -r * 0.07); }
+  else if (brows === 'angry') { line(xs[0], -r * 0.08); line(xs[1], r * 0.08); }
   else if (brows === 'up') xs.forEach(up);
-  else if (brows === 'mixed') { line(xs[0], r * 0.07); up(xs[1]); }
+  else if (brows === 'mixed') { line(xs[0], -r * 0.07); up(xs[1]); }
   const mx = cx + (o.front ? 0 : r * 0.04), my = cy + r * 0.42, w = r * 0.085;
   if ((o.talk || 0) > 0.05) { g.fillStyle = col; g.beginPath(); g.ellipse(mx, my, r * 0.16, r * (0.05 + 0.2 * o.talk), 0, 0, 2 * Math.PI); g.fill(); }
   else switch (ex.mouth) {
